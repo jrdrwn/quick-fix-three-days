@@ -21,8 +21,10 @@ def main() -> None:
         print("verify: ok")
         return
 
-    output_path = "/output/entry.txt"
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    output_path = os.environ.get("ENTRY_OUT", "/output/entry.txt")
+    parent = os.path.dirname(output_path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="") as handle:
         handle.write(LINE)
 
